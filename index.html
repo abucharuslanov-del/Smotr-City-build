@@ -1,37 +1,60 @@
 <!doctype html>
-<html lang="en">
+<html lang="uz">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#06132d">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Samary City Build</title>
+<title>Smotr City</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="loading-screen" role="status" aria-label="Loading Samary City Build">
+<div id="loading-screen" role="status" aria-label="Smotr City yuklanmoqda">
   <div class="loading-bg"></div><div class="loading-vignette"></div>
   <div class="loading-content">
-    <img class="loading-mark" src="assets/icon.svg" alt="SCB">
-    <div class="loading-eyebrow">YOUR WORLD. YOUR RULES.</div>
-    <div class="loading-title">SAMARY <span>CITY BUILD</span></div>
-    <p class="loading-subtitle">DESIGN • BUILD • LEAD</p>
-    <div class="loading-track"><i></i></div>
-    <small>PREPARING YOUR CITY</small>
+    <img class="loading-mark" src="assets/icon.svg" alt="Smotr City">
+    <div class="loading-eyebrow">SIZNING SHAHARINGIZ • SIZNING QOIDALARINGIZ</div>
+    <div class="loading-title">SMOTR <span>CITY</span></div>
+    <p class="loading-subtitle">LOYIHALA • QUR • RIVOJLANTIR</p>
+    <div class="loading-percent" id="loading-percent">0%</div>
+    <div class="loading-track"><i id="loading-fill"></i></div>
+    <div class="loading-tip" id="loading-tip">Shahringizni qurishga tayyorlanmoqda...</div>
+    <small id="loading-status">O‘YIN MA’LUMOTLARI TAYYORLANMOQDA</small>
   </div>
-  <div class="loading-version">SAMARY STUDIOS · CITY SIMULATOR</div>
+  <div class="loading-version">SMOTR STUDIOS · SHAHAR QURISH SIMULYATORI</div>
 </div>
 <div id="c"></div>
-<div id="hud" class="gl"><b id="hm">$0</b><span id="hi"></span><span id="hp"></span><span id="hh"></span><span id="ht"></span><span id="hl"></span><button id="bm" title="Menu">☰ Menu</button></div>
-<div id="lb" class="gl"><button data-t="build" title="Construction">🏗</button><button data-t="eco" title="Economy">💰</button><button data-t="cit" title="Citizens">👥</button><button data-t="inf" title="Infrastructure">⚡</button><button data-t="res" title="Research">🔬</button><button data-t="mis" title="Missions">🏆</button></div>
+<div id="hud" class="gl"><b id="hm">$0</b><span id="hi"></span><span id="hp"></span><span id="hh"></span><span id="ht"></span><span id="hl"></span><button id="bm" title="Menyu">☰ Menyu</button></div>
+<div id="lb" class="gl"><button data-t="build" title="Qurilish">🏗</button><button data-t="eco" title="Iqtisodiyot">💰</button><button data-t="cit" title="Aholi">👥</button><button data-t="inf" title="Infratuzilma">⚡</button><button data-t="res" title="Tadqiqot">🔬</button><button data-t="mis" title="Vazifalar">🏆</button></div>
 <div id="pn" class="gl" hidden></div><div id="rp" class="gl" hidden></div><div id="cb" class="gl" hidden></div>
-<div id="bb" class="gl"><button id="b0" title="Pause">⏸</button><button id="b1" class="on" title="Speed x1">▶</button><button id="b2" title="Speed x2">x2</button><button id="b3" title="Speed x3">x3</button><button id="bn" title="Notifications">🔔 0</button><button id="br" title="Reset camera">⌖</button></div>
+<div id="bb" class="gl"><button id="b0" title="To‘xtatish">⏸</button><button id="b1" class="on" title="Tezlik x1">▶</button><button id="b2" title="Tezlik x2">x2</button><button id="b3" title="Tezlik x3">x3</button><button id="bn" title="Bildirishnomalar">🔔 0</button><button id="br" title="Kamerani markazlash">⌖</button></div>
 <div id="tw"></div><div id="mn"><div id="mbx"></div></div>
 <script src="three.min.js"></script><script src="script.js"></script>
 <script>
-window.addEventListener('load',function(){
-  const screen=document.getElementById('loading-screen');
-  setTimeout(function(){screen.classList.add('loading-hide');setTimeout(function(){screen.remove()},800)},1450);
-});
+(function(){
+ const screen=document.getElementById('loading-screen');
+ const percent=document.getElementById('loading-percent');
+ const fill=document.getElementById('loading-fill');
+ const tip=document.getElementById('loading-tip');
+ const status=document.getElementById('loading-status');
+ const stages=[
+  [0,'Shahringizni qurishga tayyorlanmoqda...','BOSHLANMOQDA'],
+  [15,'Birinchi uylar va ko‘chalar qurilishga tayyor.','SHAHAR XARITASI YUKLANMOQDA'],
+  [54,'Binolar, yo‘llar va hududlar joylashtirilmoqda.','SHAHAR TUZILMASI TAYYORLANMOQDA'],
+  [76,'Aholi va shahar hayoti ishga tushirilmoqda.','AHOLI TIZIMI SOZLANMOQDA'],
+  [88,'Iqtisodiyot va resurslar tekshirilmoqda.','IQTISODIYOT YUKLANMOQDA'],
+  [92,'Boshqaruv paneli va vazifalar tayyorlanmoqda.','BOSHQARUV TAYYORLANMOQDA'],
+  [99,'So‘nggi tekshiruvlar bajarilmoqda.','DEYARLI TAYYOR'],
+  [100,'Xush kelibsiz! Shahringizni rivojlantirishni boshlang.','TAYYOR']
+ ];
+ let step=0;
+ function showStage(){
+  const s=stages[step];percent.textContent=s[0]+'%';fill.style.width=s[0]+'%';tip.textContent=s[1];status.textContent=s[2];
+  step++;
+  if(step<stages.length){const delay=step===1?2400:step===2?2600:step===3?2500:step===4?2500:step===5?2500:step===6?2500:1700;setTimeout(showStage,delay);}
+  else setTimeout(function(){screen.classList.add('loading-hide');setTimeout(function(){screen.remove()},850)},450);
+ }
+ showStage();
+})();
 </script>
 </body></html>
