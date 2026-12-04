@@ -1,0 +1,1 @@
+const fs=require('fs');const path=require('path');const out=path.join(process.cwd(),'www');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});for(const f of ['index.html','style.css','script.js','three.min.js'])fs.copyFileSync(f,path.join(out,f));console.log('Web game copied to www.');
