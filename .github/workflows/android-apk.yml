@@ -15,14 +15,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Prepare original game files
-        run: npm run prepare
       - name: Install dependencies
         run: npm install
+      - name: Prepare full game and branded assets
+        run: npm run prepare
       - name: Build web assets
         run: npm run build
       - name: Add Android platform
         run: npx cap add android
+      - name: Generate Android launcher and splash assets
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#07152f' --splashBackgroundColor '#07152f'
       - name: Sync Android project
         run: npx cap sync android
       - name: Build debug APK
