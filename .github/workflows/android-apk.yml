@@ -11,20 +11,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - name: Install dependencies
+      - name: Install dependencies and prepare game
         run: npm install
-      - name: Prepare full game and branded assets
-        run: npm run prepare
       - name: Build web assets
         run: npm run build
       - name: Add Android platform
         run: npx cap add android
-      - name: Generate Android launcher and splash assets
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#07152f' --splashBackgroundColor '#07152f'
+      - name: Generate app icon and splash artwork
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#06132d' --splashBackgroundColor '#06132d'
       - name: Sync Android project
         run: npx cap sync android
       - name: Build debug APK

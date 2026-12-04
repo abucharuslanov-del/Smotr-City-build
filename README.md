@@ -1,10 +1,7 @@
 # Samary City Build
 
-Android build of the supplied Three.js city-building game.
+Android city-building game packaged with Capacitor 6 and Three.js r128.
 
-GitHub Actions builds a debug APK on every push to `main` and uploads it as the `samary-city-build-apk` workflow artifact.
+A push to `main` starts the Android build. When the GitHub Actions run succeeds, download the `samary-city-build-apk` artifact from the run's **Artifacts** section.
 
-The game is offline single-player; local save slots are retained.
-
-## Required source bundle
-Upload `samary-city-build-source.zip` to the repository root (do not extract it). The ZIP must contain the `samary-city-build/` folder with the original game, branded icon, splash/loading artwork, and Capacitor files. The push will start the Android APK workflow.
+The game includes its Three.js runtime locally, local save slots, a branded launcher icon, and a custom animated city loading screen.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0a3b72"/><stop offset=".55" stop-color="#071b3b"/><stop offset="1" stop-color="#030b1d"/></linearGradient><linearGradient id="cyan" x2="0" y2="1"><stop stop-color="#8df5ff"/><stop offset="1" stop-color="#16a9ed"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="18"/></filter></defs>
+<rect width="1024" height="1024" rx="210" fill="url(#bg)"/><circle cx="512" cy="470" r="330" fill="#12cfff" opacity=".12" filter="url(#glow)"/>
+<path d="M125 760V560h130v-95h130v180h100V360h145v150h95V420h150v340z" fill="#0b5b9b" opacity=".55"/>
+<path d="M180 760V510h118v250M340 760V390h132v370M520 760V300h150v460M700 760V455h110v305M835 760V540h75v220" fill="#09264e" stroke="#36cfff" stroke-width="12"/>
+<path d="M215 555h22m-22 48h22m-22 48h22m150-220h25m-25 55h25m-25 55h25m150-145h25m-25 60h25m-25 60h25m-25 60h25m150-80h22m-22 55h22m-22 55h22" stroke="#a8f4ff" stroke-width="13" stroke-linecap="round" opacity=".8"/>
+<path d="M160 790h704" stroke="url(#cyan)" stroke-width="22" stroke-linecap="round"/>
+<text x="512" y="900" text-anchor="middle" font-family="Arial,sans-serif" font-size="104" font-weight="900" letter-spacing="8" fill="#e8fbff">SCB</text>
+</svg>

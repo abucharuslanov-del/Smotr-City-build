@@ -1,8 +1,18 @@
-const fs=require('fs');const cp=require('child_process');const path=require('path');
-const archive='samary-city-build-source.zip';
-if(!fs.existsSync(archive)) throw new Error('Upload samary-city-build-source.zip to the repository root first.');
-const dir='.bundle';fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});cp.execFileSync('unzip',['-q',archive,'-d',dir]);
-const root=path.join(dir,'samary-city-build');
-for(const name of ['index.html','style.css','script.js','three.min.js']){const src=path.join(root,name);if(!fs.existsSync(src))throw new Error('Missing '+name+' in build bundle');fs.copyFileSync(src,name);}
-for(const name of ['assets','resources']){const src=path.join(root,name);if(fs.existsSync(src)){fs.rmSync(name,{recursive:true,force:true});fs.cpSync(src,name,{recursive:true});}}
-console.log('Full Samary City Build source and branded assets prepared.');
+const fs = require('fs');
+const cp = require('child_process');
+const sharp = require('sharp');
+
+if (!fs.existsSync('script.js.gz')) throw new Error('Missing compressed game source: script.js.gz');
+cp.execFileSync('gzip', ['-dc', 'script.js.gz'], { stdio: ['ignore', fs.openSync('script.js', 'w'), 'inherit'] });
+
+for (const [source, target, size] of [
+  ['resources/icon.svg', 'resources/icon.png', 1024],
+  ['resources/splash.svg', 'resources/splash.png', 2732]
+]) {
+  if (!fs.existsSync(source)) throw new Error('Missing branded artwork: ' + source);
+  sharp(source).resize(size, size, { fit: 'contain' }).png().toFile(target);
+}
+for (const file of ['index.html', 'style.css', 'script.js', 'assets/loading-city.svg']) {
+  if (!fs.existsSync(file)) throw new Error('Missing game file: ' + file);
+}
+console.log('Game source and Samary branding prepared.');

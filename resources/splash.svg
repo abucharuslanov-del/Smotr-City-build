@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#071c3b"/><stop offset=".62" stop-color="#092e58"/><stop offset="1" stop-color="#020916"/></linearGradient><linearGradient id="glow" x2="1" y2="0"><stop stop-color="#087bce"/><stop offset="1" stop-color="#36e7ff"/></linearGradient></defs>
+<rect width="2732" height="2732" fill="url(#bg)"/><circle cx="1366" cy="1110" r="950" fill="#0bbfff" opacity=".1"/>
+<g fill="#0b477c" opacity=".8"><path d="M0 1730h260v-450h240v450h150v-700h260v700h180v-950h300v950h170v-600h270v600h190v-820h260v820h192v-430h240v430h260v1002H0z"/></g>
+<g stroke="#5ddfff" stroke-width="18" opacity=".55" fill="none"><path d="M390 1430v-110h90v110m290-180v-150h100v150m360-150v-220h120v220m350 90v-180h100v180m340-140v-200h120v200"/></g>
+<path d="M0 1910h2732" stroke="#2bdcff" stroke-width="20" opacity=".65"/>
+<g text-anchor="middle" font-family="Arial,sans-serif"><text x="1366" y="1020" font-size="160" font-weight="700" letter-spacing="24" fill="#a9efff">SAMARY STUDIOS</text><text x="1366" y="1250" font-size="210" font-weight="900" fill="#fff">SAMARY</text><text x="1366" y="1485" font-size="210" font-weight="900" fill="url(#glow)">CITY BUILD</text><text x="1366" y="1650" font-size="62" letter-spacing="18" fill="#c6edff">DESIGN · BUILD · LEAD</text></g>
+</svg>

@@ -1,18 +1,20 @@
 {
   "name": "samary-city-build",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
-  "description": "Samary City Build Android app",
+  "description": "Samary City Build - Android city builder game",
   "scripts": {
     "prepare": "node scripts/prepare.js",
     "build": "node scripts/build-web.js"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.1",
-    "@capacitor/core": "^6.2.1"
+    "@capacitor/core": "^6.2.1",
+    "three": "0.128.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^6.2.1",
-    "@capacitor/assets": "^3.0.5"
+    "sharp": "^0.33.5"
   }
 }

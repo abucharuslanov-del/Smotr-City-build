@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#06132d">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Samary City Build</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loading-screen" role="status" aria-label="Loading Samary City Build">
+  <div class="loading-bg"></div><div class="loading-vignette"></div>
+  <div class="loading-content">
+    <img class="loading-mark" src="assets/icon.svg" alt="SCB">
+    <div class="loading-eyebrow">YOUR WORLD. YOUR RULES.</div>
+    <div class="loading-title">SAMARY <span>CITY BUILD</span></div>
+    <p class="loading-subtitle">DESIGN • BUILD • LEAD</p>
+    <div class="loading-track"><i></i></div>
+    <small>PREPARING YOUR CITY</small>
+  </div>
+  <div class="loading-version">SAMARY STUDIOS · CITY SIMULATOR</div>
+</div>
+<div id="c"></div>
+<div id="hud" class="gl"><b id="hm">$0</b><span id="hi"></span><span id="hp"></span><span id="hh"></span><span id="ht"></span><span id="hl"></span><button id="bm" title="Menu">☰ Menu</button></div>
+<div id="lb" class="gl"><button data-t="build" title="Construction">🏗</button><button data-t="eco" title="Economy">💰</button><button data-t="cit" title="Citizens">👥</button><button data-t="inf" title="Infrastructure">⚡</button><button data-t="res" title="Research">🔬</button><button data-t="mis" title="Missions">🏆</button></div>
+<div id="pn" class="gl" hidden></div><div id="rp" class="gl" hidden></div><div id="cb" class="gl" hidden></div>
+<div id="bb" class="gl"><button id="b0" title="Pause">⏸</button><button id="b1" class="on" title="Speed x1">▶</button><button id="b2" title="Speed x2">x2</button><button id="b3" title="Speed x3">x3</button><button id="bn" title="Notifications">🔔 0</button><button id="br" title="Reset camera">⌖</button></div>
+<div id="tw"></div><div id="mn"><div id="mbx"></div></div>
+<script src="three.min.js"></script><script src="script.js"></script>
+<script>
+window.addEventListener('load',function(){
+  const screen=document.getElementById('loading-screen');
+  setTimeout(function(){screen.classList.add('loading-hide');setTimeout(function(){screen.remove()},800)},1450);
+});
+</script>
+</body></html>
