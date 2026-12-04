@@ -1,6 +1,6 @@
 {
   "appId": "uz.samary.citybuild",
-  "appName": "Samary City Build",
+  "appName": "Smotr City",
   "webDir": "www",
   "bundledWebRuntime": false,
   "android": {

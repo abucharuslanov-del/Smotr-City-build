@@ -32,6 +32,43 @@
 <script src="three.min.js"></script><script src="script.js"></script>
 <script>
 (function(){
+ const phrases={
+ "New Game":"Yangi o‘yin","Continue":"Davom etish","Load Game":"O‘yinni yuklash","Save Game":"O‘yinni saqlash",
+ "Settings":"Sozlamalar","Resume":"Davom ettirish","Start Game":"O‘yinni boshlash","Main Menu":"Asosiy menyu",
+ "Build Menu":"Qurilish menyusi","Buildings":"Binolar","Building":"Bino","Roads":"Yo‘llar","Road":"Yo‘l",
+ "Residential":"Turar joy","Commercial":"Savdo hududi","Industrial":"Sanoat hududi","Economy":"Iqtisodiyot",
+ "Population":"Aholi","Happiness":"Xursandchilik","Research":"Tadqiqot","Missions":"Vazifalar",
+ "Infrastructure":"Infratuzilma","Citizens":"Fuqarolar","Upgrade":"Yaxshilash","Demolish":"Buzish",
+ "Cancel":"Bekor qilish","Confirm":"Tasdiqlash","Close":"Yopish","Back":"Orqaga","Next":"Keyingi",
+ "Cost":"Narxi","Income":"Daromad","Budget":"Byudjet","Money":"Pul","Level":"Daraja",
+ "Pause":"To‘xtatish","Play":"O‘ynash","Speed":"Tezlik","Population Growth":"Aholi o‘sishi",
+ "City Level":"Shahar darajasi","Welcome":"Xush kelibsiz","Daily Reward":"Kunlik mukofot",
+ "Build":"Qurish","Menu":"Menyu","Map":"Xarita","Park":"Bog‘","Hospital":"Kasalxona",
+ "School":"Maktab","Power":"Elektr","Water":"Suv","Traffic":"Yo‘l harakati","Services":"Xizmatlar"
+ };
+ const keys=Object.keys(phrases).sort((a,b)=>b.length-a.length);
+ function translateText(node){
+  if(!node||node.nodeType!==3||!node.nodeValue.trim())return;
+  let s=node.nodeValue;
+  for(const k of keys){const re=new RegExp("(^|[^A-Za-z])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\<script>
+(function(){")+"(?=$|[^A-Za-z])","gi");s=s.replace(re,(m,p)=>p+phrases[k]);}
+  if(s!==node.nodeValue)node.nodeValue=s;
+ }
+ function scan(root){
+  if(root.nodeType===3){translateText(root);return;}
+  if(root.nodeType!==1&&root.nodeType!==9)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let n;while((n=walker.nextNode()))translateText(n);
+  if(root.querySelectorAll)root.querySelectorAll("[title],[aria-label],[placeholder]").forEach(el=>{
+   for(const a of ["title","aria-label","placeholder"]){const v=el.getAttribute(a);if(!v)continue;let x=v;for(const k of keys)if(x.toLowerCase()===k.toLowerCase())x=phrases[k];if(x!==v)el.setAttribute(a,x);}
+  });
+ }
+ const observer=new MutationObserver(ms=>ms.forEach(m=>{m.addedNodes.forEach(scan);if(m.type==="characterData")translateText(m.target);}));
+ document.addEventListener("DOMContentLoaded",()=>{scan(document.body);observer.observe(document.body,{subtree:true,childList:true,characterData:true});});
+})();
+</script>
+<script>
+(function(){
  const screen=document.getElementById('loading-screen');
  const percent=document.getElementById('loading-percent');
  const fill=document.getElementById('loading-fill');
