@@ -1,0 +1,17 @@
+{
+  "name": "samary-city-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Samary City Build Android app",
+  "scripts": {
+    "prepare": "node scripts/prepare.js",
+    "build": "node scripts/build-web.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
