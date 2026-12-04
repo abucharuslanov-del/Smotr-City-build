@@ -3,8 +3,13 @@ const cp = require('child_process');
 const sharp = require('sharp');
 
 async function main() {
-  if (!fs.existsSync('script.js.gz')) throw new Error('Missing compressed game source: script.js.gz');
-  fs.writeFileSync('script.js', cp.execFileSync('gzip', ['-dc', 'script.js.gz']));
+  const chunks = [1, 2, 3, 4, 5].map(i => {
+    const file = 'script.js.gz.part' + i;
+    if (!fs.existsSync(file)) throw new Error('Missing compressed game source part: ' + file);
+    return fs.readFileSync(file, 'utf8').trim();
+  });
+  const compressed = Buffer.from(chunks.join(''), 'base64');
+  fs.writeFileSync('script.js', cp.execFileSync('gzip', ['-dc'], { input: compressed }));
   for (const [source, target, size] of [
     ['resources/icon.svg', 'resources/icon.png', 1024],
     ['resources/splash.svg', 'resources/splash.png', 2732]
